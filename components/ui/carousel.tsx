@@ -15,6 +15,7 @@ type CarouselProps = {
   plugins?: CarouselPlugin;
   orientation?: "horizontal" | "vertical";
   setApi?: (api: CarouselApi) => void;
+  autoplayInterval?: number;
 };
 
 type CarouselContextProps = {
@@ -48,6 +49,7 @@ export const Carousel = React.forwardRef<
       plugins,
       className,
       children,
+      autoplayInterval,
       ...props
     },
     ref
@@ -109,6 +111,16 @@ export const Carousel = React.forwardRef<
         api?.off("select", onSelect);
       };
     }, [api, onSelect]);
+
+    React.useEffect(() => {
+      if (!api || !autoplayInterval || autoplayInterval <= 0) return;
+
+      const interval = setInterval(() => {
+        api.scrollNext();
+      }, autoplayInterval);
+
+      return () => clearInterval(interval);
+    }, [api, autoplayInterval]);
 
     return (
       <CarouselContext.Provider

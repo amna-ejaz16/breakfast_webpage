@@ -36,7 +36,7 @@ export default function HeroSection({ theme = "red" }: HeroSectionProps) {
         </p>
 
         {/* Thumbnails */}
-        <div className="flex items-center justify-center lg:justify-start gap-4 md:gap-5 mb-4 lg:mb-10">
+        <div className="flex items-center justify-center lg:justify-start gap-4 md:gap-5 mb-12 lg:mb-10">
           {images.thumbnails.map((img, index) => (
             <div key={img} className="flex flex-col items-center gap-2 md:gap-3">
               <div 

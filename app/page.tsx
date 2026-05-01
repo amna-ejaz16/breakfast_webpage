@@ -38,6 +38,7 @@ export default function Home() {
           loop: true,
           align: "start",
         }}
+        autoplayInterval={3000}
         className="w-full h-full"
       >
         <div className="absolute top-0 left-0 right-0 z-50">
@@ -45,22 +46,25 @@ export default function Home() {
         </div>
 
         <CarouselContent className="h-full">
-          {themes.map((theme) => (
-            <CarouselItem key={theme.id} className="h-full">
-              <div className={`relative h-full w-full overflow-hidden ${theme.bg}`}>
-                {/* Background Decorative Shapes */}
-                <div className={`absolute -top-[10%] -left-[10%] w-[60vw] h-[100vh] ${theme.shape1} rounded-full -z-0 opacity-100 mix-blend-normal transform -rotate-12`} />
-                <div className={`absolute -bottom-[20%] -right-[5%] w-[40vw] h-[40vw] ${theme.shape2} rounded-full -z-0 opacity-80 mix-blend-normal`} />
+          {[...Array(6)].map((_, index) => {
+            const theme = themes[index % themes.length];
+            return (
+              <CarouselItem key={index} className="h-full">
+                <div className={`relative h-full w-full overflow-hidden ${theme.bg}`}>
+                  {/* Background Decorative Shapes */}
+                  <div className={`absolute -top-[10%] -left-[10%] w-[60vw] h-[100vh] ${theme.shape1} rounded-full -z-0 opacity-100 mix-blend-normal transform -rotate-12`} />
+                  <div className={`absolute -bottom-[20%] -right-[5%] w-[40vw] h-[40vw] ${theme.shape2} rounded-full -z-0 opacity-80 mix-blend-normal`} />
 
-                {/* Content wrapper */}
-                <div className="relative z-10 flex flex-col h-full w-full pt-16 lg:pt-20 pb-12 lg:pb-20">
-                  <div className="flex-1 flex items-center min-h-0 overflow-hidden">
-                    <HeroSection theme={theme.id} />
+                  {/* Content wrapper */}
+                  <div className="relative z-10 flex flex-col h-full w-full pt-16 lg:pt-20 pb-32 lg:pb-32">
+                    <div className="flex-1 flex items-center min-h-0 overflow-hidden">
+                      <HeroSection theme={theme.id} />
+                    </div>
                   </div>
                 </div>
-              </div>
-            </CarouselItem>
-          ))}
+              </CarouselItem>
+            );
+          })}
         </CarouselContent>
 
         <div className="absolute bottom-0 left-0 right-0 z-50">

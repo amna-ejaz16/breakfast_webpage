@@ -1,9 +1,27 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useCarousel } from "./ui/carousel";
 
 export default function StepsFooter() {
   const { api } = useCarousel();
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (!api) return;
+
+    const onSelect = () => {
+      setActiveIndex(api.selectedScrollSnap());
+    };
+
+    api.on("select", onSelect);
+    // Set initial index
+    onSelect();
+
+    return () => {
+      api.off("select", onSelect);
+    };
+  }, [api]);
 
   const steps = [
     { number: "01", index: 0 },
@@ -16,25 +34,33 @@ export default function StepsFooter() {
 
   const handleStepClick = (index: number) => {
     if (!api) return;
-    // Map index 4 to 0 and index 5 to 1
-    api.scrollTo(index % 4);
+    api.scrollTo(index);
   };
 
   return (
-    <footer className="w-full flex justify-between items-center px-4 md:px-12 py-4 relative z-10 bg-black/10 backdrop-blur-sm shrink-0 overflow-x-auto">
-      {steps.map((step) => (
-        <button
-          key={step.number}
-          onClick={() => handleStepClick(step.index)}
-          className="flex items-center gap-1 md:gap-2 mx-2 md:mx-0 shrink-0 text-left hover:text-white/80 transition-colors focus:outline-none"
-        >
-          <span className="text-2xl md:text-4xl font-bold">{step.number}</span>
-          <div className="flex flex-col leading-none text-[10px] md:text-xs font-bold tracking-widest">
-            <span>NEXT</span>
-            <span>LEVEL</span>
-          </div>
-        </button>
-      ))}
+    <footer className="w-full flex justify-between items-center px-4 md:px-12 py-1 md:py-3 relative z-10 bg-black/20 backdrop-blur-md shrink-0 overflow-x-auto gap-2 md:gap-4 border-t border-white/5">
+      {steps.map((step) => {
+        const isActive = activeIndex === step.index;
+        return (
+          <button
+            key={step.number}
+            onClick={() => handleStepClick(step.index)}
+            className={`flex items-center gap-2 md:gap-3 px-2 py-1 md:px-4 md:py-2 rounded-lg shrink-0 text-left transition-all duration-300 focus:outline-none border-2 ${
+              isActive 
+                ? "bg-white/20 border-white/40 scale-105 shadow-lg shadow-white/10" 
+                : "border-transparent hover:bg-white/5 hover:border-white/10"
+            } text-white`}
+          >
+            <span className="text-2xl md:text-4xl font-bold">
+              {step.number}
+            </span>
+            <div className="flex flex-col leading-none text-[10px] md:text-xs font-bold tracking-widest opacity-90">
+              <span>NEXT</span>
+              <span>LEVEL</span>
+            </div>
+          </button>
+        );
+      })}
     </footer>
   );
 }
