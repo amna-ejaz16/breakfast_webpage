@@ -1,6 +1,6 @@
 # 🥐 RESTAURANT - Modern Breakfast Landing Page
 
-A premium, high-performance landing page for a modern breakfast restaurant, built with **Next.js 16**, **TypeScript**, and **Tailwind CSS**. This project features a pixel-perfect design, dynamic thematic carousels, and a fully responsive layout optimized for all devices.
+A premium, high-performance landing page for a modern breakfast restaurant, built with **Next.js 16**, **TypeScript** and **Tailwind CSS**. This project features a pixel-perfect design, dynamic thematic carousels, and a fully responsive layout optimized for all devices.
 
 ## ✨ Features
 
@@ -32,37 +32,6 @@ A premium, high-performance landing page for a modern breakfast restaurant, buil
 - **Carousel**: [Embla Carousel](https://www.embla-carousel.com/)
 - **Fonts**: Playfair Display (Serif) & Inter (Sans-serif)
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18.x or later
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/amna-ejaz16/Q3GrowthMindSetChallenge.git
-   ```
-
-2. Navigate to the project directory:
-   ```bash
-   cd my-app
-   ```
-
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-5. Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
-
 ## 📱 Responsiveness
 
 The page is meticulously crafted to ensure a perfect experience across:
@@ -72,4 +41,4 @@ The page is meticulously crafted to ensure a perfect experience across:
 
 ---
 
-Built with ❤️ for a premium dining experience.
+Built with ❤️ by AMNA.
