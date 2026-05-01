@@ -56,7 +56,7 @@ export default function Home() {
                   <div className={`absolute -bottom-[20%] -right-[5%] w-[40vw] h-[40vw] ${theme.shape2} rounded-full -z-0 opacity-80 mix-blend-normal`} />
 
                   {/* Content wrapper */}
-                  <div className="relative z-10 flex flex-col h-full w-full pt-16 lg:pt-20 pb-32 lg:pb-32">
+                  <div className="relative z-10 flex flex-col h-full w-full pt-12 lg:pt-20 pb-16 lg:pb-32">
                     <div className="flex-1 flex items-center min-h-0 overflow-hidden">
                       <HeroSection theme={theme.id} />
                     </div>

@@ -8,7 +8,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="flex items-center justify-between py-4 md:py-6 px-6 md:px-12 relative z-50 text-white w-full max-w-screen-2xl mx-auto shrink-0">
+    <nav className="flex items-center justify-between py-2 md:py-6 px-6 md:px-12 relative z-50 text-white w-full max-w-screen-2xl mx-auto shrink-0">
       {/* Logo */}
       <div className="text-xl md:text-2xl font-bold tracking-wider">
         RESTAURANT
